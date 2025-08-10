@@ -1,0 +1,153 @@
+/* === LOGO HOVER === */
+.logo svg {
+    transition: transform 0.4s ease;
+}
+.logo svg:hover {
+    transform: rotate(-5deg) scale(1.1);
+}
+
+/* === BOTÓN MODO OSCURO === */
+#dark-mode-toggle {
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    color: #f59e0b; /* amarillo sol */
+}
+#dark-mode-toggle:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+.dark #dark-mode-toggle {
+    color: #60a5fa; /* azul luna */
+}
+
+.logo-img {
+    transition: filter 0.3s ease;
+}
+.dark .logo-img {
+    filter: brightness(1.2) contrast(1.2) drop-shadow(0 0 2px #60a5fa);
+}
+
+/* === BOTÓN HAMBURGUESA === */
+#menu-toggle {
+    transition: transform 0.3s ease;
+}
+#menu-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* === BOTÓN CAMBIO DE IDIOMA === */
+#lang-toggle {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+#lang-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* === MENÚ PRINCIPAL === */
+#main-menu a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+#main-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #3b82f6; /* azul */
+    transition: width 0.3s ease;
+}
+#main-menu a:hover::after {
+    width: 100%;
+}
+
+/* === TARJETAS DE PROYECTOS === */
+.proyecto-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.proyecto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* === ICONOS DE STACK TECNOLÓGICO === */
+.stack-icon {
+    transition: transform 0.3s ease;
+}
+.stack-icon:hover {
+    transform: scale(1.15);
+}
+
+/* === FORMULARIO DE CONTACTO === */
+form input,
+form textarea,
+form button {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+form input:focus,
+form textarea:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); /* azul suave */
+}
+form button:hover {
+    transform: scale(1.05);
+}
+
+/* === BOTÓN DESCARGAR CV === */
+.cv-button {
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.cv-button:hover {
+    transform: scale(1.05);
+    background-color: #2563eb; /* azul más intenso */
+    color: white;
+}
+
+/* === BOTÓN VER REPOSITORIO === */
+a[data-es*="Ver repositorio"],
+a[data-en*="View repository"] {
+    display: inline-block;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+a[data-es*="Ver repositorio"]:hover,
+a[data-en*="View repository"]:hover {
+    transform: scale(1.05);
+    background-color: #1e293b; /* azul oscuro */
+    color: white;
+}
+
+/* === SOBRE MÍ PÁRRAFOS === */
+.sobre-mi p {
+    transition: transform 0.3s ease;
+}
+.sobre-mi p:hover {
+    transform: translateX(5px);
+}
+
+/* === SWIPER SLIDE === */
+.swiper-slide {
+    transition: transform 0.3s ease;
+}
+.swiper-slide:hover {
+    transform: scale(1.05);
+}
+
+/* === FLECHAS DE NAVEGACIÓN === */
+.swiper-button-next,
+.swiper-button-prev {
+    color: #3b82f6; /* azul */
+    transition: transform 0.3s ease;
+}
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+    transform: scale(1.2);
+}
+
+/* === ANIMACIÓN FADE IN === */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+}

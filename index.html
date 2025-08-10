@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sebastian - Portafolio</title>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+
+    <!-- Estilos externos -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors duration-300">
+
+<header class="bg-white dark:bg-gray-900 shadow-md fixed top-0 left-0 w-full z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+
+        <!-- Logotipo con animación -->
+        <div class="flex items-center gap-2"
+             data-aos="flip-left"
+             data-aos-delay="200"
+             data-aos-duration="800"
+             data-aos-once="true">
+            <img src="favicon.ico" alt="Logo de Sebastián" class="logo-img w-8 h-8 transition-transform hover:scale-105" />
+            <span class="text-xl font-bold text-gray-800 dark:text-white">Sebastian Ramos</span>
+        </div>
+
+        <!-- Botón hamburguesa -->
+        <button id="menu-toggle" class="md:hidden text-gray-800 dark:text-white text-2xl ml-4">☰</button>
+
+        <!-- Menú principal (desktop) con botones incluidos -->
+        <nav id="main-menu" class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-700 dark:text-gray-300">
+            <a href="#inicio" class="hover:text-blue-600" data-es="Inicio" data-en="Home">Inicio</a>
+            <a href="#proyectos" class="hover:text-blue-600" data-es="Proyectos" data-en="Projects">Proyectos</a>
+            <a href="#sobre-mi" class="hover:text-blue-600" data-es="Sobre mí" data-en="About Me">Sobre mí</a>
+            <a href="#contacto" class="hover:text-blue-600" data-es="Contacto" data-en="Contact">Contacto</a>
+
+            <!-- Botón modo oscuro -->
+            <button id="dark-mode-toggle" aria-label="Cambiar modo"
+                    class="ml-6 text-xl transition-transform hover:scale-110">
+                🌞
+            </button>
+
+            <!-- Botón de idioma -->
+            <button id="lang-toggle" aria-label="Cambiar idioma"
+                    class="ml-4 text-sm font-semibold text-gray-700 dark:text-gray-300 transition hover:scale-105">
+                🌐 ES
+            </button>
+        </nav>
+    </div>
+
+    <!-- Menú móvil (responsive) -->
+    <nav id="mobile-menu" class="md:hidden hidden px-4 pb-4 flex flex-col gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 transition-all duration-300 ease-in-out opacity-0">
+        <a href="#inicio" class="hover:text-blue-600" data-es="Inicio" data-en="Home">Inicio</a>
+        <a href="#proyectos" class="hover:text-blue-600" data-es="Proyectos" data-en="Projects">Proyectos</a>
+        <a href="#sobre-mi" class="hover:text-blue-600" data-es="Sobre mí" data-en="About Me">Sobre mí</a>
+        <a href="#contacto" class="hover:text-blue-600" data-es="Contacto" data-en="Contact">Contacto</a>
+    </nav>
+</header>
+
+<!-- Inicio -->
+<section id="inicio" data-aos="fade-up" class="max-w-4xl mx-auto text-center py-16 px-4 pt-24">
+    <img
+            src="https://i.postimg.cc/vHksZbw6/Sebastian-Ramos-foto-perfil.jpg"
+            alt="Foto de Sebastian Ramos"
+            class="mx-auto rounded-full w-40 h-40 object-cover mb-6 shadow-lg border-4 border-blue-500 dark:border-blue-300"
+    />
+
+    <h2 class="text-4xl font-bold text-[#101418] dark:text-white mb-2"
+        data-es="Hola, soy Sebastian Ramos"
+        data-en="Hi, I'm Sebastian Ramos">
+        Hola, soy Sebastian Ramos
+    </h2>
+
+    <p class="text-[#5c728a] dark:text-gray-300 text-xl max-w-xl mx-auto"
+       data-es="Desarrollador Web apasionado por la innovación tecnológica y la solución de problemas."
+       data-en="Web Developer passionate about tech innovation and problem-solving.">
+        Desarrollador Web apasionado por la innovación tecnológica y la solución de problemas.
+    </p>
+</section>
+
+<!-- Sobre mí -->
+<section id="sobre-mi" data-aos="fade-up" class="max-w-5xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold text-[#101418] dark:text-white mb-10 text-center"
+        data-es="Sobre mí"
+        data-en="About Me">
+        Sobre mí
+    </h2>
+
+    <p class="text-[#5c728a] dark:text-gray-300 text-lg leading-relaxed text-center mb-12 max-w-3xl mx-auto"
+       data-es="Soy desarrollador full-stack con experiencia en ciencia de datos, DevOps y arquitectura modular. Me apasiona aplicar la tecnología para resolver desafíos sociales en educación, salud y justicia."
+       data-en="I'm a full-stack developer with experience in data science, DevOps, and modular architecture. I'm passionate about applying technology to solve social challenges in education, healthcare, and justice.">
+        Soy desarrollador full-stack con experiencia en ciencia de datos, DevOps y arquitectura modular. Me apasiona aplicar la tecnología para resolver desafíos sociales en educación, salud y justicia.
+    </p>
+
+    <!-- Cards de experiencia -->
+    <div class="grid md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 text-center"
+             data-aos="zoom-in" data-aos-delay="100">
+            <div class="text-4xl mb-4">🧠</div>
+            <h3 class="text-xl font-semibold text-[#101418] dark:text-white mb-2"
+                data-es="Inteligencia Artificial"
+                data-en="Artificial Intelligence">
+                Inteligencia Artificial
+            </h3>
+            <p class="text-[#5c728a] dark:text-gray-300 text-sm"
+               data-es="Integración de modelos para análisis predictivo y automatización."
+               data-en="Model integration for predictive analysis and automation.">
+                Integración de modelos para análisis predictivo y automatización.
+            </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 text-center"
+             data-aos="zoom-in" data-aos-delay="200">
+            <div class="text-4xl mb-4">📊</div>
+            <h3 class="text-xl font-semibold text-[#101418] dark:text-white mb-2"
+                data-es="Visualización de Datos"
+                data-en="Data Visualization">
+                Visualización de Datos
+            </h3>
+            <p class="text-[#5c728a] dark:text-gray-300 text-sm"
+               data-es="Dashboards interactivos para comunicar insights de forma clara."
+               data-en="Interactive dashboards to communicate insights clearly.">
+                Dashboards interactivos para comunicar insights de forma clara.
+            </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 text-center"
+             data-aos="zoom-in" data-aos-delay="300">
+            <div class="text-4xl mb-4">⚙️</div>
+            <h3 class="text-xl font-semibold text-[#101418] dark:text-white mb-2"
+                data-es="Automatización & DevOps"
+                data-en="Automation & DevOps">
+                Automatización & DevOps
+            </h3>
+            <p class="text-[#5c728a] dark:text-gray-300 text-sm"
+               data-es="Pipelines eficientes para despliegue continuo y mantenimiento escalable."
+               data-en="Efficient pipelines for continuous deployment and scalable maintenance.">
+                Pipelines eficientes para despliegue continuo y mantenimiento escalable.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Currículum -->
+<section id="curriculum" data-aos="zoom-in" class="max-w-3xl mx-auto bg-white dark:bg-gray-900 rounded-xl shadow-md p-8 my-12 text-center">
+    <h2 class="text-3xl font-bold text-[#101418] dark:text-white mb-6"
+        data-es="📄 Currículum"
+        data-en="📄 Resume">
+        📄 Currículum
+    </h2>
+
+    <p class="text-[#5c728a] dark:text-gray-300 mb-6"
+       data-es="Puedes descargar mi CV actualizado en el siguiente enlace:"
+       data-en="You can download my updated resume from the link below:">
+        Puedes descargar mi CV actualizado en el siguiente enlace:
+    </p>
+
+    <a
+            href="Sebastian-Ramos-CV.pdf"
+            download
+            class="inline-block px-8 py-3 bg-[#3b82f6] text-white rounded-full font-semibold hover:bg-[#2563eb] transition"
+            data-es="Descargar CV"
+            data-en="Download Resume"
+    >
+        Descargar CV
+    </a>
+</section>
+
+<!-- Stack tecnológico con Swiper -->
+<section id="stack" data-aos="fade-up" class="max-w-6xl mx-auto bg-white dark:bg-gray-900 rounded-xl shadow-md p-8 my-12">
+    <h2 class="text-3xl font-bold text-[#101418] dark:text-white mb-6 text-center" data-es="🧰 Stack Tecnológico" data-en="🧰 Tech Stack">🧰 Stack Tecnológico</h2>
+    <div class="swiper" data-aos="fade-up">
+        <div class="swiper-wrapper">
+            <!-- Tarjetas de tecnologías -->
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-[#0284c7] dark:text-blue-300">React</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" alt="Angular" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-red-600 dark:text-red-400">Angular</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="Vue" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-green-600 dark:text-green-400">Vue</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-yellow-600 dark:text-yellow-300">JavaScript</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-orange-600 dark:text-orange-300">HTML</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-blue-600 dark:text-blue-300">CSS</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-purple-600 dark:text-purple-300">Bootstrap</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-green-700 dark:text-green-300">Node.js</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-blue-700 dark:text-blue-300">Python</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-[#92400e] dark:text-amber-300">Java</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-gray-800 dark:text-gray-300">C++</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-gray-900 dark:text-gray-300">C#</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" alt="Dart" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-teal-700 dark:text-teal-300">Dart</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-neutral-700 dark:text-neutral-300">Git</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-blue-700 dark:text-blue-300">Docker</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" alt="Jenkins" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-red-700 dark:text-red-300">Jenkins</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub Actions" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-gray-800 dark:text-gray-300">GitHub Actions</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="Azure" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-blue-700 dark:text-blue-300">Azure</span>
+            </div>
+            <div class="swiper-slide flex flex-col items-center justify-center">
+                <img src="https://i.postimg.cc/7hgqp8VT/amazonwebservices-original-wordmark.png" alt="AWS" class="w-10 h-10 mb-2" />
+                <span class="text-sm font-medium text-orange-500 dark:text-orange-300">AWS</span>
+            </div>
+        </div>
+
+        <!-- Flechas de navegación -->
+        <div class="swiper-button-prev text-gray-700 dark:text-gray-300"></div>
+        <div class="swiper-button-next text-gray-700 dark:text-gray-300"></div>
+    </div>
+</section>
+
+<!-- Proyectos -->
+<section id="proyectos" data-aos="fade-left" class="max-w-6xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center text-[#101418] dark:text-white mb-10"
+        data-es="🚀 Proyectos"
+        data-en="🚀 Projects">
+        🚀 Proyectos
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Proyecto 1 -->
+        <article class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 flex flex-col justify-between">
+            <div>
+                <h3 class="text-xl font-semibold text-[#101418] dark:text-white mb-2"
+                    data-es="Landing Page Responsive"
+                    data-en="Responsive Landing Page">
+                    Landing Page Responsive
+                </h3>
+                <p class="text-[#5c728a] dark:text-gray-300 mb-4"
+                   data-es="Diseño adaptable con HTML, Tailwind y animaciones suaves."
+                   data-en="Responsive design using HTML, Tailwind, and smooth animations.">
+                    Diseño adaptable con HTML, Tailwind y animaciones suaves.
+                </p>
+                <span class="text-sm text-blue-600 dark:text-blue-300 font-medium">Frontend</span>
+            </div>
+            <a href="https://github.com/DazzliBoy" target="_blank"
+               class="mt-6 inline-block px-6 py-2 bg-[#101418] dark:bg-white text-white dark:text-[#101418] rounded-full font-medium hover:scale-105 transition"
+               data-es="🐙 Ver repositorio"
+               data-en="🐙 View repository">
+                🐙 Ver repositorio
+            </a>
+        </article>
+
+        <!-- Proyecto 2 -->
+        <article class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 flex flex-col justify-between">
+            <div>
+                <h3 class="text-xl font-semibold text-[#101418] dark:text-white mb-2"
+                    data-es="Dashboard React"
+                    data-en="React Dashboard">
+                    Dashboard React
+                </h3>
+                <p class="text-[#5c728a] dark:text-gray-300 mb-4"
+                   data-es="Panel con gráficos dinámicos y filtros usando React y Chart.js."
+                   data-en="Dashboard with dynamic charts and filters using React and Chart.js.">
+                    Panel con gráficos dinámicos y filtros usando React y Chart.js.
+                </p>
+                <span class="text-sm text-blue-600 dark:text-blue-300 font-medium">Frontend</span>
+            </div>
+            <a href="https://github.com/DazzliBoy" target="_blank"
+               class="mt-6 inline-block px-6 py-2 bg-[#101418] dark:bg-white text-white dark:text-[#101418] rounded-full font-medium hover:scale-105 transition"
+               data-es="🐙 Ver repositorio"
+               data-en="🐙 View repository">
+                🐙 Ver repositorio
+            </a>
+        </article>
+
+        <!-- Proyecto 3 -->
+        <article class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 flex flex-col justify-between">
+            <div>
+                <h3 class="text-xl font-semibold text-[#101418] dark:text-white mb-2"
+                    data-es="API RESTful con Node.js"
+                    data-en="RESTful API with Node.js">
+                    API RESTful con Node.js
+                </h3>
+                <p class="text-[#5c728a] dark:text-gray-300 mb-4"
+                   data-es="CRUD para gestión de usuarios con Express y MongoDB."
+                   data-en="User management CRUD using Express and MongoDB.">
+                    CRUD para gestión de usuarios con Express y MongoDB.
+                </p>
+                <span class="text-sm text-green-600 dark:text-green-300 font-medium">Backend</span>
+            </div>
+            <a href="https://github.com/DazzliBoy" target="_blank"
+               class="mt-6 inline-block px-6 py-2 bg-[#101418] dark:bg-white text-white dark:text-[#101418] rounded-full font-medium hover:scale-105 transition"
+               data-es="🐙 Ver repositorio"
+               data-en="🐙 View repository">
+                🐙 Ver repositorio
+            </a>
+        </article>
+
+        <!-- Proyecto 4 -->
+        <article class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 flex flex-col justify-between">
+            <div>
+                <h3 class="text-xl font-semibold text-[#101418] dark:text-white mb-2"
+                    data-es="Autenticación JWT"
+                    data-en="JWT Authentication">
+                    Autenticación JWT
+                </h3>
+                <p class="text-[#5c728a] dark:text-gray-300 mb-4"
+                   data-es="Sistema de login seguro con tokens y middleware personalizado."
+                   data-en="Secure login system with tokens and custom middleware.">
+                    Sistema de login seguro con tokens y middleware personalizado.
+                </p>
+                <span class="text-sm text-green-600 dark:text-green-300 font-medium">Backend</span>
+            </div>
+            <a href="https://github.com/DazzliBoy" target="_blank"
+               class="mt-6 inline-block px-6 py-2 bg-[#101418] dark:bg-white text-white dark:text-[#101418] rounded-full font-medium hover:scale-105 transition"
+               data-es="🐙 Ver repositorio"
+               data-en="🐙 View repository">
+                🐙 Ver repositorio
+            </a>
+        </article>
+
+        <!-- Proyecto 5 -->
+        <article class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 flex flex-col justify-between">
+            <div>
+                <h3 class="text-xl font-semibold text-[#101418] dark:text-white mb-2"
+                    data-es="Blog Fullstack"
+                    data-en="Fullstack Blog">
+                    Blog Fullstack
+                </h3>
+                <p class="text-[#5c728a] dark:text-gray-300 mb-4"
+                   data-es="Blog técnico con frontend en Vue y backend en Django REST."
+                   data-en="Technical blog with Vue frontend and Django REST backend.">
+                    Blog técnico con frontend en Vue y backend en Django REST.
+                </p>
+                <span class="text-sm text-purple-600 dark:text-purple-300 font-medium">Fullstack</span>
+            </div>
+            <a href="https://github.com/DazzliBoy" target="_blank"
+               class="mt-6 inline-block px-6 py-2 bg-[#101418] dark:bg-white text-white dark:text-[#101418] rounded-full font-medium hover:scale-105 transition"
+               data-es="🐙 Ver repositorio"
+               data-en="🐙 View repository">
+                🐙 Ver repositorio
+            </a>
+        </article>
+
+        <!-- Proyecto 6 -->
+        <article class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 flex flex-col justify-between">
+            <div>
+                <h3 class="text-xl font-semibold text-[#101418] dark:text-white mb-2"
+                    data-es="CI/CD con Docker y Jenkins"
+                    data-en="CI/CD with Docker and Jenkins">
+                    CI/CD con Docker y Jenkins
+                </h3>
+                <p class="text-[#5c728a] dark:text-gray-300 mb-4"
+                   data-es="Pipeline automatizado para pruebas y despliegue continuo."
+                   data-en="Automated pipeline for testing and continuous deployment.">
+                    Pipeline automatizado para pruebas y despliegue continuo.
+                </p>
+                <span class="text-sm text-yellow-600 dark:text-yellow-300 font-medium">DevOps</span>
+            </div>
+            <a href="https://github.com/DazzliBoy" target="_blank"
+               class="mt-6 inline-block px-6 py-2 bg-[#101418] dark:bg-white text-white dark:text-[#101418] rounded-full font-medium hover:scale-105 transition"
+               data-es="🐙 Ver repositorio"
+               data-en="🐙 View repository">
+                🐙 Ver repositorio
+            </a>
+        </article>
+
+    </div>
+</section>
+
+<!-- Contacto -->
+<section id="contacto" data-aos="zoom-in" class="max-w-3xl mx-auto bg-white dark:bg-gray-900 rounded-xl shadow-md p-8 my-12">
+    <h2 class="text-3xl font-bold text-[#101418] dark:text-white mb-6 text-center"
+        data-es="📬 Contacto"
+        data-en="📬 Contact">
+        📬 Contacto
+    </h2>
+
+    <form
+            action="https://formspree.io/f/manbabjv"
+            method="POST"
+            class="flex flex-col gap-4 max-w-lg mx-auto"
+    >
+        <div id="form-success" class="hidden mt-6 text-green-600 dark:text-green-400 font-semibold text-center"
+             data-es="✅ ¡Mensaje enviado con éxito!"
+             data-en="✅ Message sent successfully!">
+            ✅ ¡Mensaje enviado con éxito!
+        </div>
+
+        <label for="nombre" class="sr-only">Nombre</label>
+        <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                required
+                class="form-input rounded-xl border border-gray-300 dark:border-gray-700 p-3 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:text-white"
+                data-es-placeholder="Tu nombre"
+                data-en-placeholder="Your name"
+                placeholder="Tu nombre"
+        />
+
+        <label for="email" class="sr-only">Correo electrónico</label>
+        <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                class="form-input rounded-xl border border-gray-300 dark:border-gray-700 p-3 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:text-white"
+                data-es-placeholder="Tu correo electrónico"
+                data-en-placeholder="Your email"
+                placeholder="Tu correo electrónico"
+        />
+
+        <label for="mensaje" class="sr-only">Mensaje</label>
+        <textarea
+                id="mensaje"
+                name="mensaje"
+                required
+                rows="5"
+                class="form-textarea rounded-xl border border-gray-300 dark:border-gray-700 p-3 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:text-white"
+                data-es-placeholder="Tu mensaje"
+                data-en-placeholder="Your message"
+                placeholder="Tu mensaje"
+        ></textarea>
+
+        <button
+                type="submit"
+                class="bg-[#3b82f6] text-white font-bold rounded-full px-6 py-3 hover:bg-[#2563eb] transition"
+                data-es="Enviar"
+                data-en="Send">
+            Enviar
+        </button>
+    </form>
+
+    <div class="flex justify-center gap-8 mt-6">
+        <a
+                href="https://linkedin.com/in/99183a28b"
+                target="_blank"
+                class="text-[#3b82f6] font-semibold hover:underline"
+                data-es="LinkedIn"
+                data-en="LinkedIn"
+        >
+            LinkedIn
+        </a>
+        <a
+                href="https://github.com/DazzliBoy"
+                target="_blank"
+                class="text-[#3b82f6] font-semibold hover:underline"
+                data-es="GitHub"
+                data-en="GitHub"
+        >
+            GitHub
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
+    <p
+            data-es="© 2025 Sebastian Ramos. Todos los derechos reservados."
+            data-en="© 2025 Sebastian Ramos. All rights reserved.">
+        © 2025 Sebastian Ramos. Todos los derechos reservados.
+    </p>
+
+    <div class="mt-2 flex justify-center gap-4 text-sm">
+        <a href="https://github.com/DazzliBoy" target="_blank"
+           class="hover:text-blue-600 dark:hover:text-blue-400"
+           data-es="GitHub"
+           data-en="GitHub">
+            GitHub
+        </a>
+
+        <a href="https://linkedin.com/in/99183a28b" target="_blank"
+           class="hover:text-blue-600 dark:hover:text-blue-400"
+           data-es="LinkedIn"
+           data-en="LinkedIn">
+            LinkedIn
+        </a>
+
+        <a href="mailto:u202222846@upc.edu.pe?subject=Consulta%20desde%20tu%20portafolio&body=Hola%20Sebastián%2C%20quiero%20contactarte%20por..."
+           class="hover:text-blue-600 dark:hover:text-blue-400"
+           data-es="Contacto"
+           data-en="Contact">
+            Contacto
+        </a>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<link rel="stylesheet" href="style.css">
+<script src="index.js" defer></script>
+</body>
+</html>
