@@ -109,21 +109,53 @@ const swiper = new Swiper('.swiper', {
 // 📩 Confirmación visual al enviar formulario
 const form = document.querySelector("form");
 const successMsg = document.getElementById("form-success");
+const loadingMsg = document.createElement("div");
+
+loadingMsg.id = "form-loading";
+loadingMsg.className = "mt-6 text-blue-600 dark:text-blue-400 font-semibold text-center animate-pulse";
+loadingMsg.setAttribute("data-es", "⏳ Enviando...");
+loadingMsg.setAttribute("data-en", "⏳ Sending...");
+loadingMsg.textContent = loadingMsg.getAttribute(`data-${currentLang}`);
+form.parentNode.insertBefore(loadingMsg, form.nextSibling);
+loadingMsg.classList.add("hidden");
 
 if (form && successMsg) {
     form.addEventListener("submit", function (e) {
         e.preventDefault();
 
-        // Simula envío (puedes reemplazar con fetch si usas AJAX)
-        setTimeout(() => {
-            form.reset();
-            successMsg.textContent = successMsg.getAttribute(`data-${currentLang}`);
-            successMsg.classList.remove("hidden");
-            successMsg.classList.add("animate-fade-in");
+        loadingMsg.textContent = loadingMsg.getAttribute(`data-${currentLang}`);
+        loadingMsg.classList.remove("hidden");
+        successMsg.classList.add("hidden");
 
-            setTimeout(() => {
-                successMsg.classList.add("hidden");
-            }, 4000);
-        }, 1000);
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+            method: "POST",
+            body: formData,
+            headers: {
+                Accept: "application/json"
+            }
+        })
+            .then(response => {
+                loadingMsg.classList.add("hidden");
+
+                if (response.ok) {
+                    form.reset();
+                    successMsg.textContent = successMsg.getAttribute(`data-${currentLang}`);
+                    successMsg.classList.remove("hidden");
+                    successMsg.classList.add("animate-fade-in");
+
+                    setTimeout(() => {
+                        successMsg.classList.add("hidden");
+                    }, 4000);
+                } else {
+                    alert("❌ Hubo un error al enviar el mensaje.");
+                }
+            })
+            .catch(error => {
+                loadingMsg.classList.add("hidden");
+                console.error("Error al enviar el formulario:", error);
+                alert("❌ No se pudo enviar el mensaje. Intenta más tarde.");
+            });
     });
 }
