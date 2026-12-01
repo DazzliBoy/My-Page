@@ -1,0 +1,52 @@
+<section id="inicio" class="hero">
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <div class="container hero-grid">
+    <div class="copy" appReveal>
+      <span class="eyebrow">{{ i18n.t({ es: 'Desarrollador full-stack', en: 'Full-stack developer' }) }}</span>
+
+      <h1 class="title">
+        {{ i18n.t({ es: 'Hola, soy', en: "Hi, I'm" }) }}
+        <span class="name">Sebastian Ramos</span>
+      </h1>
+
+      <p class="subtitle">{{ i18n.t(subtitle) }}</p>
+
+      <div class="cta">
+        <a mat-flat-button href="#proyectos">
+          <mat-icon>rocket_launch</mat-icon>
+          {{ i18n.t({ es: 'Ver proyectos', en: 'View projects' }) }}
+        </a>
+        <a mat-stroked-button [href]="cvFile" download>
+          <mat-icon>download</mat-icon>
+          {{ i18n.t({ es: 'Descargar CV', en: 'Download resume' }) }}
+        </a>
+      </div>
+
+      <div class="social">
+        <a mat-icon-button [href]="githubUrl" target="_blank" rel="noopener" aria-label="GitHub" matTooltip="GitHub">
+          <mat-icon svgIcon="github" />
+        </a>
+        <a mat-icon-button [href]="linkedinUrl" target="_blank" rel="noopener" aria-label="LinkedIn" matTooltip="LinkedIn">
+          <mat-icon svgIcon="linkedin" />
+        </a>
+        <a mat-icon-button href="#contacto" [attr.aria-label]="i18n.t({ es: 'Contacto', en: 'Contact' })" [matTooltip]="i18n.t({ es: 'Contacto', en: 'Contact' })">
+          <mat-icon>mail</mat-icon>
+        </a>
+      </div>
+    </div>
+
+    <div class="portrait" appReveal [revealDelay]="150">
+      <div class="ring">
+        <picture>
+          <source [srcset]="photo.webp" type="image/webp" />
+          <img [src]="photo.png" alt="Foto de Sebastian Ramos" width="320" height="333" fetchpriority="high" />
+        </picture>
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-hint" href="#sobre-mi" [attr.aria-label]="i18n.t({ es: 'Bajar', en: 'Scroll down' })">
+    <mat-icon>keyboard_arrow_down</mat-icon>
+  </a>
+</section>

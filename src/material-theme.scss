@@ -1,0 +1,36 @@
+// Tema Material 3 del portafolio.
+// mat.theme() genera variables CSS (--mat-sys-*) con light-dark(), así que el modo
+// oscuro se activa solo cambiando `color-scheme` (ver la clase .dark más abajo).
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$cyan-palette,
+      ),
+      typography: (
+        plain-family: 'Inter, Roboto, sans-serif',
+        brand-family: "'Space Grotesk', Inter, sans-serif",
+      ),
+      density: 0,
+    )
+  );
+
+  &.dark {
+    color-scheme: dark;
+  }
+}
+
+body {
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-large);
+  margin: 0;
+  min-height: 100%;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}

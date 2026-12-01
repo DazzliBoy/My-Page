@@ -1,0 +1,87 @@
+@use '@angular/material' as mat;
+
+:host {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  display: block;
+}
+
+.toolbar {
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: transparent,
+      standard-height: 68px,
+      mobile-height: 60px,
+    )
+  );
+  padding: 0;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+:host(.scrolled) .toolbar {
+  background-color: color-mix(in srgb, var(--mat-sys-surface) 80%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--mat-sys-outline-variant);
+}
+
+.toolbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-right: auto;
+  text-decoration: none;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, var(--mat-sys-primary), var(--mat-sys-tertiary));
+  color: var(--mat-sys-on-primary);
+  font: 700 1rem/1 var(--mat-sys-title-large-font);
+  letter-spacing: 0.02em;
+}
+
+.brand-name {
+  font: 700 1.125rem/1 var(--mat-sys-title-large-font);
+}
+
+.nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.menu-button {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .nav {
+    display: none;
+  }
+  .menu-button {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-name {
+    display: none;
+  }
+}

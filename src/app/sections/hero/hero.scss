@@ -1,0 +1,140 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(100svh, 860px);
+  padding: 7rem 0 5rem;
+  overflow: hidden;
+}
+
+/* Fondo con dos manchas de color difuminadas */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40rem 30rem at 85% 20%, color-mix(in srgb, var(--mat-sys-primary) 22%, transparent), transparent 70%),
+    radial-gradient(35rem 28rem at 5% 85%, color-mix(in srgb, var(--mat-sys-tertiary) 18%, transparent), transparent 70%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.title {
+  margin: 0 0 1.5rem;
+  font-family: var(--mat-sys-display-large-font);
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.name {
+  display: block;
+  background: linear-gradient(90deg, var(--mat-sys-primary), var(--mat-sys-tertiary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin: 0 0 2.5rem;
+  max-width: 54ch;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+
+  a {
+    height: 48px;
+    padding-inline: 1.5rem;
+  }
+}
+
+.social {
+  display: flex;
+  gap: 0.25rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.portrait {
+  display: flex;
+  justify-content: center;
+}
+
+.ring {
+  padding: 6px;
+  border-radius: 2rem;
+  background: linear-gradient(135deg, var(--mat-sys-primary), var(--mat-sys-tertiary));
+  box-shadow: 0 30px 60px -20px color-mix(in srgb, var(--mat-sys-primary) 45%, transparent);
+  transform: rotate(3deg);
+  transition: transform 0.4s ease;
+
+  &:hover {
+    transform: rotate(0);
+  }
+
+  picture {
+    display: block;
+  }
+
+  img {
+    width: min(320px, 70vw);
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
+    border-radius: calc(2rem - 6px);
+    /* La foto tiene fondo transparente: se ve sobre un degradado suave del tema */
+    background: linear-gradient(
+      160deg,
+      var(--mat-sys-surface-container-high),
+      var(--mat-sys-primary-container)
+    );
+  }
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  translate: -50% 0;
+  color: var(--mat-sys-on-surface-variant);
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+  .portrait {
+    order: -1;
+  }
+  .subtitle {
+    margin-inline: auto;
+  }
+  .cta,
+  .social {
+    justify-content: center;
+  }
+  .scroll-hint {
+    display: none;
+  }
+}

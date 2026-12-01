@@ -1,0 +1,49 @@
+<mat-toolbar class="toolbar">
+  <div class="container toolbar-inner">
+    <a href="#inicio" class="brand" [attr.aria-label]="i18n.t({ es: 'Ir al inicio', en: 'Go to top' })">
+      <span class="monogram" aria-hidden="true">SR</span>
+      <span class="brand-name">Sebastian Ramos</span>
+    </a>
+
+    <nav class="nav" [attr.aria-label]="i18n.t({ es: 'Navegación principal', en: 'Main navigation' })">
+      @for (link of links; track link.fragment) {
+        <a mat-button [href]="'#' + link.fragment">{{ i18n.t(link.label) }}</a>
+      }
+    </nav>
+
+    <div class="actions">
+      <button
+        mat-button
+        class="lang-button"
+        (click)="i18n.toggle()"
+        [matTooltip]="i18n.t({ es: 'Switch to English', en: 'Cambiar a español' })">
+        <mat-icon>translate</mat-icon>
+        {{ i18n.lang().toUpperCase() }}
+      </button>
+
+      <button
+        mat-icon-button
+        (click)="theme.toggle()"
+        [attr.aria-label]="i18n.t({ es: 'Cambiar tema', en: 'Toggle theme' })"
+        [matTooltip]="theme.isDark()
+          ? i18n.t({ es: 'Modo claro', en: 'Light mode' })
+          : i18n.t({ es: 'Modo oscuro', en: 'Dark mode' })">
+        <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+
+      <button
+        mat-icon-button
+        class="menu-button"
+        [matMenuTriggerFor]="mobileMenu"
+        [attr.aria-label]="i18n.t({ es: 'Abrir menú', en: 'Open menu' })">
+        <mat-icon>menu</mat-icon>
+      </button>
+    </div>
+  </div>
+</mat-toolbar>
+
+<mat-menu #mobileMenu="matMenu" xPosition="before">
+  @for (link of links; track link.fragment) {
+    <a mat-menu-item [href]="'#' + link.fragment">{{ i18n.t(link.label) }}</a>
+  }
+</mat-menu>
