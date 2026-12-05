@@ -21,7 +21,7 @@ export class Hero {
   protected readonly linkedinUrl = LINKEDIN_URL;
 
   protected readonly subtitle = {
-    es: 'Desarrollador web apasionado por la innovación tecnológica y la solución de problemas.',
-    en: 'Web developer passionate about tech innovation and problem-solving.',
+    es: 'Desarrollo aplicaciones empresariales con C# y .NET, bases de datos relacionales y frontend en Angular.',
+    en: 'I build enterprise applications with C# and .NET, relational databases and Angular frontends.',
   };
 }

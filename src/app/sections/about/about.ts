@@ -38,11 +38,12 @@ export class About {
   protected readonly i18n = inject(I18nService);
   protected readonly skills = SKILLS;
   protected readonly title = {
-    es: 'Tecnología al servicio de problemas reales',
-    en: 'Technology that solves real problems',
+    es: 'Analista Programador y Desarrollador Full Stack',
+    en: 'Programmer Analyst and Full Stack Developer',
   };
+  // Perfil profesional del CV (public/Sebastian-Ramos-CV.pdf).
   protected readonly intro = {
-    es: 'Soy desarrollador full-stack con experiencia en ciencia de datos, DevOps y arquitectura modular. Me apasiona aplicar la tecnología para resolver desafíos sociales en educación, salud y justicia.',
-    en: "I'm a full-stack developer with experience in data science, DevOps, and modular architecture. I'm passionate about applying technology to solve social challenges in education, healthcare, and justice.",
+    es: 'Estudiante de Ingeniería de Software de últimos ciclos (UPC, promedio 17.91) y Analista Programador con experiencia en desarrollo full stack de aplicaciones empresariales. Trabajo con C# y .NET, bases de datos relacionales e infraestructura de servidores, y tengo base en frontend con Angular y diseño de interfaces. Busco seguir aportando valor en proyectos de alto impacto aplicando arquitectura de software, buenas prácticas y metodologías ágiles.',
+    en: "Final-year Software Engineering student (UPC, GPA 17.91/20) and Programmer Analyst with experience in full stack development of enterprise applications. I work with C# and .NET, relational databases and server infrastructure, and I have a foundation in frontend with Angular and interface design. I'm looking to keep adding value to high-impact projects by applying software architecture, best practices and agile methodologies.",
   };
 }

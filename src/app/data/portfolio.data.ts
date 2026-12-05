@@ -34,27 +34,27 @@ export interface Skill {
 
 export const SKILLS: Skill[] = [
   {
-    icon: 'psychology',
-    title: { es: 'Inteligencia Artificial', en: 'Artificial Intelligence' },
+    icon: 'dns',
+    title: { es: 'Backend con C# y .NET', en: 'Backend with C# and .NET' },
     description: {
-      es: 'Integración de modelos para análisis predictivo y automatización.',
-      en: 'Model integration for predictive analysis and automation.',
+      es: 'Middleware y handlers en .NET, mensajería con RabbitMQ y ciclo de vida en Azure DevOps.',
+      en: '.NET middleware and handlers, RabbitMQ messaging and lifecycle management in Azure DevOps.',
     },
   },
   {
-    icon: 'insights',
-    title: { es: 'Visualización de Datos', en: 'Data Visualization' },
+    icon: 'database',
+    title: { es: 'Bases de datos e infraestructura', en: 'Databases & infrastructure' },
     description: {
-      es: 'Dashboards interactivos para comunicar insights de forma clara.',
-      en: 'Interactive dashboards to communicate insights clearly.',
+      es: 'Modelado y validación de datos en SQL Server y MySQL, y configuración de servidores IIS.',
+      en: 'Data modeling and validation in SQL Server and MySQL, and IIS server configuration.',
     },
   },
   {
-    icon: 'settings_suggest',
-    title: { es: 'Automatización & DevOps', en: 'Automation & DevOps' },
+    icon: 'design_services',
+    title: { es: 'Frontend y diseño UX/UI', en: 'Frontend & UX/UI design' },
     description: {
-      es: 'Pipelines eficientes para despliegue continuo y mantenimiento escalable.',
-      en: 'Efficient pipelines for continuous deployment and scalable maintenance.',
+      es: 'Interfaces con Angular y wireframes web y móvil en Figma, con metodologías ágiles (Scrum).',
+      en: 'Angular interfaces and web and mobile wireframes in Figma, following agile methodologies (Scrum).',
     },
   },
 ];
