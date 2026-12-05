@@ -50,6 +50,28 @@
     }
   }
 
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font: var(--mat-sys-label-medium);
+      background-color: var(--mat-sys-secondary-container);
+      color: var(--mat-sys-on-secondary-container);
+    }
+  }
+
+  // Sin botón de repositorio, el contenido necesita su propio margen inferior.
+  &:not(:has(mat-card-actions)) mat-card-content {
+    padding-bottom: 1.5rem;
+  }
+
   mat-card-actions {
     padding: 1rem 0.75rem 0.75rem;
   }

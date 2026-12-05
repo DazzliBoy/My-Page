@@ -98,68 +98,74 @@ export const TECH_STACK: Tech[] = [
   { name: 'AWS', icon: 'https://i.postimg.cc/7hgqp8VT/amazonwebservices-original-wordmark.png', group: 'devops' },
 ];
 
-export type ProjectCategory = 'Frontend' | 'Backend' | 'Fullstack' | 'DevOps';
+export type ProjectCategory = 'design' | 'web' | 'desktop' | 'cli';
+
+export const PROJECT_CATEGORIES: Record<ProjectCategory, { icon: string; label: Translatable }> = {
+  design: { icon: 'design_services', label: { es: 'UX/UI', en: 'UX/UI' } },
+  web: { icon: 'web', label: { es: 'Web', en: 'Web' } },
+  desktop: { icon: 'desktop_windows', label: { es: 'Escritorio', en: 'Desktop' } },
+  cli: { icon: 'terminal', label: { es: 'Línea de comandos', en: 'Command line' } },
+};
 
 export interface Project {
   title: Translatable;
   description: Translatable;
   category: ProjectCategory;
-  repoUrl: string;
+  /** Tecnologías principales, tal como aparecen en el CV. */
+  tech: string[];
+  /** Enlace al repositorio; si se omite, la tarjeta no muestra el botón. */
+  repoUrl?: string;
 }
 
+/** Mismos proyectos que la sección "Proyectos destacados" del CV (public/Sebastian-Ramos-CV.pdf). */
 export const PROJECTS: Project[] = [
   {
-    title: { es: 'Portafolio en Angular', en: 'Angular Portfolio' },
-    description: {
-      es: 'Este sitio: Angular 22 con signals, Angular Material 3, prerenderizado estático y soporte bilingüe.',
-      en: 'This site: Angular 22 with signals, Angular Material 3, static prerendering and bilingual support.',
+    title: {
+      es: 'Proyecto Veyra – Cuidado de adultos mayores',
+      en: 'Veyra Project – Elderly care platform',
     },
-    category: 'Frontend',
-    repoUrl: GITHUB_URL,
+    description: {
+      es: 'Diseño y conceptualización de interfaces para módulos de personal, gestión de residentes y dashboards clínicos, orientados a mejorar la comunicación en tiempo real entre cuidadores y familias en residencias.',
+      en: 'Interface design and concept for staff modules, resident management and clinical dashboards, aimed at improving real-time communication between caregivers and families in care homes.',
+    },
+    category: 'design',
+    tech: ['Figma', 'UX/UI'],
   },
   {
-    title: { es: 'Dashboard React', en: 'React Dashboard' },
+    title: { es: 'Portafolio web personal', en: 'Personal portfolio website' },
     description: {
-      es: 'Panel con gráficos dinámicos y filtros usando React y Chart.js.',
-      en: 'Dashboard with dynamic charts and filters using React and Chart.js.',
+      es: 'Sitio bilingüe (ES/EN) con prerenderizado estático, modo claro/oscuro, formulario de contacto con validación y pruebas automatizadas.',
+      en: 'Bilingual site (ES/EN) with static prerendering, light/dark mode, a validated contact form and automated tests.',
     },
-    category: 'Frontend',
-    repoUrl: GITHUB_URL,
+    category: 'web',
+    tech: ['Angular', 'Angular Material', 'TypeScript'],
+    repoUrl: `${GITHUB_URL}/My-Page`,
   },
   {
-    title: { es: 'API RESTful con Node.js', en: 'RESTful API with Node.js' },
+    title: { es: 'Sistema de Gestión de Inventario', en: 'Inventory Management System' },
     description: {
-      es: 'CRUD para gestión de usuarios con Express y MongoDB.',
-      en: 'User management CRUD using Express and MongoDB.',
+      es: 'Proyecto académico: aplicación de escritorio para registrar, consultar y editar productos, con operaciones CRUD completas, conexión segura a base de datos y validación estricta de formularios.',
+      en: 'Academic project: desktop application to register, look up and edit products, with full CRUD operations, a secure database connection and strict form validation.',
     },
-    category: 'Backend',
-    repoUrl: GITHUB_URL,
+    category: 'desktop',
+    tech: ['Java', 'MySQL', 'JavaFX'],
   },
   {
-    title: { es: 'Autenticación JWT', en: 'JWT Authentication' },
+    title: { es: 'Aplicación de Registro de Estudiantes', en: 'Student Registration App' },
     description: {
-      es: 'Sistema de login seguro con tokens y middleware personalizado.',
-      en: 'Secure login system with tokens and custom middleware.',
+      es: 'Proyecto académico: aplicación gráfica para registrar y visualizar datos de estudiantes en una base de datos local, aplicando POO y manejo de excepciones para validar entradas.',
+      en: 'Academic project: GUI application to register and view student data in a local database, applying OOP and exception handling to validate input.',
     },
-    category: 'Backend',
-    repoUrl: GITHUB_URL,
+    category: 'desktop',
+    tech: ['Python', 'SQLite', 'Tkinter'],
   },
   {
-    title: { es: 'Blog Fullstack', en: 'Fullstack Blog' },
+    title: { es: 'Generador de contraseñas seguras', en: 'Secure Password Generator' },
     description: {
-      es: 'Blog técnico con frontend en Vue y backend en Django REST.',
-      en: 'Technical blog with Vue frontend and Django REST backend.',
+      es: 'Proyecto personal: herramienta de línea de comandos que genera contraseñas aleatorias seguras con opciones de personalización y exportación a archivo.',
+      en: 'Personal project: command-line tool that generates secure random passwords with customization options and export to file.',
     },
-    category: 'Fullstack',
-    repoUrl: GITHUB_URL,
-  },
-  {
-    title: { es: 'CI/CD con Docker y Jenkins', en: 'CI/CD with Docker and Jenkins' },
-    description: {
-      es: 'Pipeline automatizado para pruebas y despliegue continuo.',
-      en: 'Automated pipeline for testing and continuous deployment.',
-    },
-    category: 'DevOps',
-    repoUrl: GITHUB_URL,
+    category: 'cli',
+    tech: ['Python'],
   },
 ];

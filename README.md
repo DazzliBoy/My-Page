@@ -45,5 +45,8 @@ Para agregar un proyecto o una tecnología, edita solo `src/app/data/portfolio.d
 
 ## Despliegue
 
-`npm run build` genera archivos estáticos en `dist/my-page/browser`, que se pueden publicar en Netlify, Vercel, Firebase Hosting o GitHub Pages.
-Para GitHub Pages en un repositorio de proyecto, compila con `npx ng build --base-href /NOMBRE-DEL-REPO/`.
+El sitio se publica solo en **GitHub Pages** (https://dazzliboy.github.io/My-Page/) con el workflow
+`.github/workflows/deploy.yml`: en cada push a `main` instala dependencias, ejecuta los tests,
+compila con `npm run build:pages` (base-href `/My-Page/`) y despliega `dist/my-page/browser`.
+
+También se puede lanzar a mano desde la pestaña **Actions → Deploy a GitHub Pages → Run workflow**.

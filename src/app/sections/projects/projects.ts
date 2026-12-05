@@ -4,17 +4,10 @@ import { MatCardModule } from '@angular/material/card';
 import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
-import { PROJECTS, ProjectCategory } from '../../data/portfolio.data';
+import { PROJECT_CATEGORIES, PROJECTS, ProjectCategory } from '../../data/portfolio.data';
 import { RevealDirective } from '../../shared/reveal.directive';
 
 type Filter = ProjectCategory | 'all';
-
-const CATEGORY_ICONS: Record<ProjectCategory, string> = {
-  Frontend: 'web',
-  Backend: 'dns',
-  Fullstack: 'layers',
-  DevOps: 'cloud_sync',
-};
 
 @Component({
   selector: 'app-projects',
@@ -25,7 +18,7 @@ const CATEGORY_ICONS: Record<ProjectCategory, string> = {
 })
 export class Projects {
   protected readonly i18n = inject(I18nService);
-  protected readonly categoryIcons = CATEGORY_ICONS;
+  protected readonly categories = PROJECT_CATEGORIES;
 
   protected readonly filters: Filter[] = ['all', ...new Set(PROJECTS.map((p) => p.category))];
   protected readonly activeFilter = signal<Filter>('all');
@@ -36,7 +29,9 @@ export class Projects {
   });
 
   protected filterLabel(filter: Filter): string {
-    return filter === 'all' ? this.i18n.t({ es: 'Todos', en: 'All' }) : filter;
+    return this.i18n.t(
+      filter === 'all' ? { es: 'Todos', en: 'All' } : PROJECT_CATEGORIES[filter].label,
+    );
   }
 
   protected onFilterChange(event: MatChipListboxChange): void {

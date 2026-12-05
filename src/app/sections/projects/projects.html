@@ -22,23 +22,30 @@
         <mat-card appearance="outlined" class="project">
           <mat-card-header>
             <div mat-card-avatar class="avatar">
-              <mat-icon>{{ categoryIcons[project.category] }}</mat-icon>
+              <mat-icon>{{ categories[project.category].icon }}</mat-icon>
             </div>
             <mat-card-title>{{ i18n.t(project.title) }}</mat-card-title>
-            <mat-card-subtitle>{{ project.category }}</mat-card-subtitle>
+            <mat-card-subtitle>{{ i18n.t(categories[project.category].label) }}</mat-card-subtitle>
           </mat-card-header>
 
           <mat-card-content>
             <p>{{ i18n.t(project.description) }}</p>
+            <ul class="tech" [attr.aria-label]="i18n.t({ es: 'Tecnologías', en: 'Technologies' })">
+              @for (tech of project.tech; track tech) {
+                <li>{{ tech }}</li>
+              }
+            </ul>
           </mat-card-content>
 
-          <mat-card-actions>
-            <a mat-button [href]="project.repoUrl" target="_blank" rel="noopener">
-              <mat-icon svgIcon="github" />
-              {{ i18n.t({ es: 'Ver repositorio', en: 'View repository' }) }}
-              <mat-icon iconPositionEnd>arrow_outward</mat-icon>
-            </a>
-          </mat-card-actions>
+          @if (project.repoUrl) {
+            <mat-card-actions>
+              <a mat-button [href]="project.repoUrl" target="_blank" rel="noopener">
+                <mat-icon svgIcon="github" />
+                {{ i18n.t({ es: 'Ver repositorio', en: 'View repository' }) }}
+                <mat-icon iconPositionEnd>arrow_outward</mat-icon>
+              </a>
+            </mat-card-actions>
+          }
         </mat-card>
       }
     </div>
